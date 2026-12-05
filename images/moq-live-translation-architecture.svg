@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="350" viewBox="0 0 900 350" font-family="'Hiragino Sans', 'Helvetica Neue', Arial, sans-serif">
+  <defs>
+    <marker id="blue" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f77b4"/></marker>
+    <marker id="orange" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#e07b00"/></marker>
+    <marker id="green" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2ca02c"/></marker>
+  </defs>
+  <style>
+    .box { fill: #fff; stroke: #222; stroke-width: 1.5; }
+    .name { font-size: 16px; font-weight: 600; fill: #222; text-anchor: middle; dominant-baseline: central; }
+    .edge { fill: none; stroke-width: 2; }
+    .blue { stroke: #1f77b4; } .orange { stroke: #e07b00; } .green { stroke: #2ca02c; }
+    .lbl { font-size: 13px; }
+    .lb { fill: #1f77b4; } .lo { fill: #e07b00; } .lg { fill: #2ca02c; }
+    .role { font-size: 12px; fill: #666; text-anchor: middle; dominant-baseline: central; }
+    .mid { text-anchor: middle; } .end { text-anchor: end; }
+  </style>
+
+  <rect width="900" height="350" fill="#fff"/>
+
+  <!-- boxes -->
+  <rect class="box" x="40" y="50" width="170" height="64" rx="4"/><text class="name" x="125" y="73">配信者</text><text class="role" x="125" y="95">Publisher</text>
+  <rect class="box" x="365" y="50" width="170" height="64" rx="4"/><text class="name" x="450" y="82">Relay</text>
+  <rect class="box" x="690" y="50" width="170" height="64" rx="4"/><text class="name" x="775" y="73">視聴者</text><text class="role" x="775" y="95">Subscriber</text>
+  <rect class="box" x="365" y="240" width="170" height="64" rx="4"/><text class="name" x="450" y="263">翻訳サービス</text><text class="role" x="450" y="285">Subscriber / Publisher</text>
+  <rect class="box" x="690" y="240" width="170" height="64" rx="4"/><text class="name" x="775" y="272">翻訳 API (Gemini)</text>
+
+  <!-- 配信者 -> Relay -->
+  <path class="edge blue" marker-end="url(#blue)" d="M210,70 H365"/>
+  <text class="lbl lb mid" x="287" y="60">映像</text>
+  <path class="edge orange" marker-end="url(#orange)" d="M210,96 H365"/>
+  <text class="lbl lo mid" x="287" y="116">日本語音声</text>
+
+  <!-- Relay -> 視聴者 -->
+  <path class="edge blue" marker-end="url(#blue)" d="M535,70 H690"/>
+  <text class="lbl lb mid" x="612" y="60">映像</text>
+  <path class="edge green" marker-end="url(#green)" d="M535,96 H690"/>
+  <text class="lbl lg mid" x="612" y="116">翻訳音声</text>
+
+  <!-- Relay <-> 翻訳サービス -->
+  <path class="edge orange" marker-end="url(#orange)" d="M420,114 V240"/>
+  <text class="lbl lo end" x="408" y="182">日本語音声</text>
+  <path class="edge green" marker-end="url(#green)" d="M480,240 V114"/>
+  <text class="lbl lg" x="492" y="182">翻訳音声</text>
+
+  <!-- 翻訳サービス <-> 翻訳 API -->
+  <path class="edge orange" marker-end="url(#orange)" d="M535,260 H690"/>
+  <text class="lbl lo mid" x="612" y="250">日本語音声</text>
+  <path class="edge green" marker-end="url(#green)" d="M690,286 H535"/>
+  <text class="lbl lg mid" x="612" y="306">翻訳音声</text>
+</svg>

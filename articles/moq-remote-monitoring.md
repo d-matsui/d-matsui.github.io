@@ -3,7 +3,7 @@ title: "おそろしく速い手刀、MoQ でなきゃ見逃しちゃうね"
 emoji: "👀"
 type: "tech"
 topics: ["moq", "quic", "webtransport"]
-published: false
+published: true
 ---
 
 この記事は [Media over QUIC Advent Calendar 2026](https://qiita.com/advent-calendar/2026/moq) の 5 日目の記事です。

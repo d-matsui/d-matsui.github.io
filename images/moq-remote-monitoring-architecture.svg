@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="185" viewBox="0 0 700 185" font-family="'Hiragino Sans', 'Helvetica Neue', Arial, sans-serif">
+  <defs>
+    <marker id="blue" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f77b4"/></marker>
+    <marker id="orange" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#e07b00"/></marker>
+  </defs>
+  <style>
+    .ic { fill: #fff; stroke: #222; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+    .line { fill: none; stroke: #222; stroke-width: 2; stroke-linecap: round; }
+    .thin { fill: none; stroke: #222; stroke-width: 1.2; }
+    .dot { fill: #222; }
+    .cyl { fill: #fdebd3; stroke: #e07b00; stroke-width: 1.5; }
+    .name { font-size: 16px; font-weight: 600; fill: #222; text-anchor: middle; }
+    .cname { font-size: 13px; fill: #222; text-anchor: middle; dominant-baseline: central; }
+    .edge { fill: none; stroke-width: 2; }
+    .blue { stroke: #1f77b4; } .orange { stroke: #e07b00; }
+    .lbl { font-size: 14px; text-anchor: middle; }
+    .lb { fill: #1f77b4; } .lo { fill: #e07b00; }
+  </style>
+
+  <rect width="700" height="185" fill="#fff"/>
+
+  <!-- カメラ -->
+  <text class="name" x="84" y="168">カメラ</text>
+  <g transform="translate(-22,10)">
+    <g transform="translate(-14,-14)">
+      <rect class="ic" x="62" y="67" width="84" height="38" rx="6"/>
+      <path class="ic" d="M146,75 L166,69 V103 L146,97 z"/>
+      <circle class="dot" cx="78" cy="79" r="3"/>
+    </g>
+    <g transform="translate(-7,-7)">
+      <rect class="ic" x="62" y="67" width="84" height="38" rx="6"/>
+      <path class="ic" d="M146,75 L166,69 V103 L146,97 z"/>
+      <circle class="dot" cx="78" cy="79" r="3"/>
+    </g>
+    <path class="line" d="M92,103 V124 M74,124 H110"/>
+    <rect class="ic" x="62" y="67" width="84" height="38" rx="6"/>
+      <path class="ic" d="M146,75 L166,69 V103 L146,97 z"/>
+      <circle class="dot" cx="78" cy="79" r="3"/>
+  </g>
+
+  <!-- Relay -->
+  <g transform="translate(-101,0)">
+    <rect class="ic" x="345" y="38" width="120" height="96" rx="6"/>
+    <circle class="dot" cx="360" cy="54" r="2.5"/><circle class="dot" cx="369" cy="54" r="2.5"/><path class="line" d="M428,54 H450"/>
+    <path class="cyl" d="M362,86 V112 A43,7 0 0 0 448,112 V86"/><ellipse class="cyl" cx="405" cy="86" rx="43" ry="7"/><text class="cname" x="405" y="106">キャッシュ</text>
+    <text class="name" x="405" y="168">Relay</text>
+  </g>
+
+  <!-- 監視画面 -->
+  <g transform="translate(-178,0)">
+    <path class="line" d="M790,124 V138 M765,138 H815"/>
+    <rect class="ic" x="732" y="48" width="116" height="76" rx="6"/>
+    <path class="thin" d="M790,48 V124 M732,86 H848"/>
+    <text class="name" x="790" y="168">監視画面</text>
+  </g>
+
+  <path class="edge blue" marker-end="url(#blue)" d="M154,86 H244"/>
+  <text class="lbl lb" x="199" y="76">映像</text>
+
+  <path class="edge blue" marker-end="url(#blue)" d="M364,62 H554"/>
+  <text class="lbl lb" x="459" y="52">SUBSCRIBE (ライブ映像)</text>
+
+  <path class="edge orange" marker-end="url(#orange)" d="M364,110 H554"/>
+  <text class="lbl lo" x="459" y="100">FETCH (過去映像)</text>
+</svg>
